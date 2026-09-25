@@ -1,0 +1,18 @@
+return {
+  'arminveres/md-pdf.nvim',
+  branch = 'main', -- you can assume that main is somewhat stable until releases will be made
+  lazy = true,
+  keys = {
+    {
+      "<leader>,",
+      function() require("md-pdf").convert_md_to_pdf() end,
+      desc = "Markdown preview",
+    },
+  },
+  ---@type md-pdf.config
+  opts = {
+    -- Define a custom preview command, enabling hooks and other custom logic
+    preview_cmd = function() return 'zathura' end,
+    title_page = false,
+  },
+}
