@@ -5,7 +5,8 @@ return {
       local lsp_enabled = {
         "clangd",
         "lua_ls",
-        "marksman"
+        "marksman",
+        "basedpyright",
       }
       vim.lsp.enable(lsp_enabled)
 
