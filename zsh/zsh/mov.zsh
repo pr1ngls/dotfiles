@@ -20,11 +20,6 @@ mdcd ()
        cd -P -- "$1"
 }
 
-winx ()
-{
-  vlc3 ~/videos/winx3/"$1.webm"
-}
-
 cdf() {
     cd "$(dirname "$1")" || return
 }
