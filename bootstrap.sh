@@ -1,8 +1,13 @@
 #!/bin/bash
 
+script_dir="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+default_dotfiles="$script_dir/dotfiles"
+used_default=0
+
 if [[ -z "$DOTFILES" ]]; then
-  echo "Please set $DOTFILES in your environment"
-  exit 1
+  DOTFILES="$default_dotfiles"
+  echo "DOTFILES isnt set, so used default"
+  used_default=1
 fi
 
 if [[ ! -e "$HOME/.config" ]]; then
@@ -22,3 +27,7 @@ for i in "${configs[@]}"; do
   fi
   ln -sfn "$DOTFILES/$i" "$HOME/.config/$i"
 done
+
+if ((used_default)); then
+  unset DOTFILES
+fi
