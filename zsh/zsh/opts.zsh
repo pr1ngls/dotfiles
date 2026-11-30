@@ -15,3 +15,10 @@ setopt hist_ignore_all_dups
 setopt hist_save_no_dups
 setopt hist_ignore_dups
 setopt hist_find_no_dups
+
+bindkey '^l' autosuggest-accept
+zvm_after_init() {
+  bindkey -M viins '^K' up-line-or-beginning-search
+  bindkey -M vicmd '^K' up-line-or-beginning-search
+}
+

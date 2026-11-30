@@ -7,6 +7,7 @@ return {
         "lua_ls",
         "marksman",
         "basedpyright",
+        "bash-language-server",
       }
       vim.lsp.enable(lsp_enabled)
 

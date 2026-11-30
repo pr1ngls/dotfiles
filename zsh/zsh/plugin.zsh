@@ -34,5 +34,6 @@ function plugin-load {
 plugins=(
 'zsh-users/zsh-autosuggestions'
 'jeffreytse/zsh-vi-mode'
+'unixorn/fzf-zsh-plugin'
   )
 plugin-load $plugins
